@@ -1,0 +1,2 @@
+# ADAPTIVE-PARAMETER-IDENTIFICATION-AND-ROBUST-PATH-TRACKING-IN-A-3-DOF-HAPTIC-MANIPULATOR
+This study develops a DCAL-based controller for haptic manipulator trajectory tracking under harmonic disturbances. Compared to PID and SMC, DCAL significantly enhances precision by identifying inertia-aware parameters. Results show DCAL achieves superior performance with a total RMS error of 0.0044 rad and 0.0609 Nm RMS torque.
