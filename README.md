@@ -250,7 +250,7 @@ These are the nominal values used in the simulation plant. DCAL treats them as *
 └── LICENSE                                         # Apache 2.0 (code)
 ```
 
-The `*_Results.csv` files are **summary tables** (per-joint and total RMS values), produced by `rms_error.m` / `rms_torque.m`. The paper's Tables 4 and 5 are the reference values.
+The `*_Results.csv` files are **summary tables** (per-joint and total RMS values), produced by `rms_error.m` / `rms_torque.m`. The paper's Tables 4 and 5 are the reference values. `DCAL_Torque_Results.csv` holds the published Table 5 values (4 decimals).
 
 ---
 
