@@ -1,0 +1,42 @@
+cff-version: 1.2.0
+message: "If you use this code or data, please cite the article below."
+title: "Adaptive Parameter Identification and Robust Path Tracking in a 3-DOF Haptic Manipulator: Simulink models and data"
+type: software
+license: Apache-2.0
+repository-code: "https://github.com/As0966/ADAPTIVE-PARAMETER-IDENTIFICATION-AND-ROBUST-PATH-TRACKING-IN-A-3-DOF-HAPTIC-MANIPULATOR"
+authors:
+  - family-names: Janka
+    given-names: Bayisa Ligaba
+    affiliation: "İzmir Katip Çelebi University"
+    orcid: "https://orcid.org/0009-0009-0510-0944"
+  - family-names: Çetin
+    given-names: Kamil
+    affiliation: "İzmir Katip Çelebi University"
+    orcid: "https://orcid.org/0000-0003-1029-5626"
+keywords:
+  - 3-DOF manipulator
+  - desired compensation adaptive law
+  - parameter identification
+  - PID
+  - sliding mode control
+  - trajectory tracking
+  - haptics
+preferred-citation:
+  type: article
+  title: "Adaptive Parameter Identification and Robust Path Tracking in a 3-DOF Haptic Manipulator: A Comparative Analysis Under Harmonic Perturbations"
+  authors:
+    - family-names: Janka
+      given-names: Bayisa Ligaba
+      orcid: "https://orcid.org/0009-0009-0510-0944"
+    - family-names: Çetin
+      given-names: Kamil
+      orcid: "https://orcid.org/0000-0003-1029-5626"
+  journal: "Konya Journal of Engineering Sciences"
+  volume: 14
+  issue: 4
+  start: 2638
+  end: 2660
+  year: 2026
+  month: 12
+  doi: "10.36306/konjes.1893056"
+  url: "https://dergipark.org.tr/en/pub/konjes/article/1893056"
