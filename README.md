@@ -1,23 +1,36 @@
 # Adaptive Parameter Identification and Robust Path Tracking in a 3-DOF Haptic Manipulator
 
-> **A Comparative Analysis of PID, SMC, and DCAL Controllers Under Harmonic Perturbations**
+> **A Comparative Analysis Under Harmonic Perturbations — PID vs. SMC vs. DCAL**
 
-[![Status: Accepted for Publication](https://img.shields.io/badge/Status-Accepted%20for%20Publication-brightgreen?style=flat-square)](https://github.com/As0966/ADAPTIVE-PARAMETER-IDENTIFICATION-AND-ROBUST-PATH-TRACKING-IN-A-3-DOF-HAPTIC-MANIPULATOR)
+[![Published](https://img.shields.io/badge/Status-Published%20Dec%202026-brightgreen?style=flat-square)](https://dergipark.org.tr/en/pub/konjes/article/1893056)
+[![DOI](https://img.shields.io/badge/DOI-10.36306%2Fkonjes.1893056-blue?style=flat-square)](https://doi.org/10.36306/konjes.1893056)
+[![Journal](https://img.shields.io/badge/Journal-Konya%20J.%20Eng.%20Sci.%2014(4)-1f6feb?style=flat-square)](https://dergipark.org.tr/en/pub/konjes)
+[![PDF](https://img.shields.io/badge/Paper-PDF-red?style=flat-square&logo=adobeacrobatreader)](https://dergipark.org.tr/en/download/article-file/5736083)
 [![MATLAB/Simulink](https://img.shields.io/badge/MATLAB-Simulink-FF6600?style=flat-square&logo=mathworks)](https://www.mathworks.com/)
-[![Platform: Touch Haptic Device](https://img.shields.io/badge/Platform-Touch%20Haptic%20Device-4A90D9?style=flat-square)](https://www.3dsystems.com/haptics-devices/touch)
-[![DOF: 3-DOF](https://img.shields.io/badge/System-3--DOF%20Manipulator-9B59B6?style=flat-square)]()
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow?style=flat-square)](LICENSE)
+[![License: Apache 2.0](https://img.shields.io/badge/Code%20License-Apache%202.0-yellow?style=flat-square)](LICENSE)
+
+This repository contains the Simulink models, analysis scripts and result data for the paper:
+
+> **B. L. Janka and K. Çetin**, "Adaptive Parameter Identification and Robust Path Tracking in a 3-DOF Haptic Manipulator: A Comparative Analysis Under Harmonic Perturbations," *Konya Journal of Engineering Sciences*, vol. 14, no. 4, pp. 2638–2660, 2026. doi: [10.36306/konjes.1893056](https://doi.org/10.36306/konjes.1893056)
+
+📄 **Read the paper:** [Article page (DergiPark)](https://dergipark.org.tr/en/pub/konjes/article/1893056) · [Full-text PDF](https://dergipark.org.tr/en/download/article-file/5736083)
 
 ---
 
 <div align="center">
 
-**Bayisa Ligaba JANKA¹ &nbsp;·&nbsp; Kamil ÇETİN¹˒²˒***
+**Bayisa Ligaba JANKA¹** [![ORCID](https://img.shields.io/badge/ORCID-0009--0009--0510--0944-A6CE39?style=flat-square&logo=orcid&logoColor=white)](https://orcid.org/0009-0009-0510-0944)
+&nbsp;·&nbsp;
+**Kamil ÇETİN¹˒²˒\*** [![ORCID](https://img.shields.io/badge/ORCID-0000--0003--1029--5626-A6CE39?style=flat-square&logo=orcid&logoColor=white)](https://orcid.org/0000-0003-1029-5626)
 
 ¹ Department of Electrical and Electronics Engineering, İzmir Katip Çelebi University, İzmir, Türkiye  
 ² Smart Factory Systems Application and Research Center (AFSUAM), İzmir Katip Çelebi University
 
-*Corresponding author: kamil.cetin@ikcu.edu.tr*
+\*Corresponding author: kamil.cetin@ikcu.edu.tr
+
+| Submitted | Accepted | Published |
+|:---:|:---:|:---:|
+| 20 Feb 2026 | 5 Jun 2026 | 3 Dec 2026 |
 
 </div>
 
@@ -29,9 +42,9 @@ A **Desired Compensation Adaptive Law (DCAL)**-based controller is developed for
 
 The proposed DCAL framework introduces **real-time adaptive parameter identification**, enabling dynamic compensation of inertia variations and external perturbations. Evaluated against PID and SMC under a **2 Hz harmonic disturbance**, DCAL achieves:
 
-- ✅ Lowest ITAE of **5.007 rad·s²**
+- ✅ Lowest total ITAE of **5.007 rad·s²**
 - ✅ Total RMS tracking error of **0.0044 rad**
-- ✅ Reduced RMS torque of **0.0609 Nm**
+- ✅ Total RMS torque of **0.0609 Nm**
 
 > **Key finding:** Real-time adaptive parameter identification significantly improves tracking accuracy, disturbance rejection, and haptic transparency in nonlinear robotic systems.
 
@@ -45,25 +58,26 @@ The proposed DCAL framework introduces **real-time adaptive parameter identifica
 
 ```
                     ┌──────────────────────────┐
-                    │   Reference Trajectory    │
-                    │       θd(t), θ̇d, θ̈d     │
+                    │   Reference Trajectory   │
+                    │      θd(t), θ̇d, θ̈d      │
                     └────────────┬─────────────┘
                                  │
           ┌──────────────────────▼──────────────────────┐
-          │          Controller Selection                │
-          │   ┌─────────┐  ┌─────────┐  ┌──────────┐   │
-          │   │   PID   │  │   SMC   │  │  DCAL ⭐ │   │
-          │   │ Kp·e +  │  │τeq +    │  │Yd·φ̂ +   │   │
-          │   │ Kd·ė +  │  │Kr·sgn(r)│  │Kv·r+Kp·e│   │
-          │   │ Ki·∫e   │  │         │  │φ̂̇=Γ·Yd·r│   │
-          │   └────┬────┘  └────┬────┘  └────┬─────┘   │
-          └────────┼────────────┼─────────────┼─────────┘
-                   └────────────┼─────────────┘
+          │             Controller Selection            │
+          │   ┌─────────┐  ┌─────────┐  ┌──────────┐    │
+          │   │   PID   │  │   SMC   │  │  DCAL ⭐ │    │
+          │   │ Kp·e +  │  │τeq +    │  │Yd·φ̂ +    │    │
+          │   │ Kd·ė +  │  │Kr·sgn(r)│  │Kv·r+Kp·e │    │
+          │   │ Ki·∫e   │  │         │  │φ̂̇=Γ·Yd·r │    │
+          │   └────┬────┘  └────┬────┘  └────┬─────┘    │
+          └────────┼────────────┼────────────┼──────────┘
+                   └────────────┼────────────┘
                                 │ τ
           ┌─────────────────────▼───────────────────────┐
-          │        3-DOF Touch Haptic Manipulator        │
-          │   M(θ)θ̈ + C(θ,θ̇)θ̇ + G(θ) = τ + d(t)    │
-          │            d(t) = 2 Hz Harmonic              │
+          │        3-DOF Touch Haptic Manipulator       │
+          │    M(θ)θ̈ + C(θ,θ̇)θ̇ + G(θ) = τ + d(t)       │
+          │       d(t) = 0.0135·[sin4πt, cos4πt,        │
+          │                sin4πt]ᵀ Nm  (2 Hz)          │
           └─────────────────────┬───────────────────────┘
                                 │ θ, θ̇ (measured)
                                 └──────────► Error feedback
@@ -73,7 +87,7 @@ The proposed DCAL framework introduces **real-time adaptive parameter identifica
 
 ## 📐 Mathematical Formulation
 
-### Dynamic Model (Euler-Lagrange)
+### Dynamic Model (Euler–Lagrange)
 
 ```
 M(θ)θ̈ + C(θ,θ̇)θ̇ + G(θ) = τ
@@ -100,8 +114,14 @@ Link lengths: **L₁ = L₂ = 0.135 m** · Offsets: **L₃ = 0.025 m**, **L₄ =
 
 ```
 e  = θd − θ          (position error)
-ė  = θ̇d − θ̇         (velocity error)
-r  = ė + λe          (auxiliary filtered tracking error, λ > 0)
+ė  = θ̇d − θ̇          (velocity error)
+r  = ė + λe          (filtered tracking error, λ > 0)
+```
+
+### Harmonic Disturbance (Eq. 26 in the paper)
+
+```
+τ_dist(t) = 0.0135 · [ sin(4πt), cos(4πt), sin(4πt) ]ᵀ  Nm     (2 Hz)
 ```
 
 ---
@@ -114,9 +134,7 @@ r  = ė + λe          (auxiliary filtered tracking error, λ > 0)
 τ = Kp·e + Kd·ė + Ki·∫e dt
 ```
 
-Model-independent. Simple to implement. Performance degrades under strong nonlinearities and harmonic disturbances.
-
----
+Model-independent and simple to implement. Performance degrades under strong nonlinearities and harmonic disturbances.
 
 ### 2. Sliding Mode Control (SMC)
 
@@ -125,9 +143,7 @@ Model-independent. Simple to implement. Performance degrades under strong nonlin
 τeq = Kp·e + Kd·ė          (equivalent control)
 ```
 
-Sliding surface defined on the auxiliary tracking error `r`. Robust against bounded uncertainties but may introduce chattering at high gain.
-
----
+Sliding surface defined on the filtered tracking error `r`. Robust against bounded uncertainties but may introduce chattering at high gain.
 
 ### 3. Desired Compensation Adaptive Law (DCAL) ⭐
 
@@ -142,10 +158,11 @@ Sliding surface defined on the auxiliary tracking error `r`. Robust against boun
 ```
 
 **Why DCAL?**
-- Uses **desired** (smooth, noise-free) trajectories in the regressor `Yd` — avoids acceleration measurement noise
-- Estimates **10 grouped dynamic parameters** `φ = [k₁, …, k₁₀]ᵀ` online from zero initial conditions
+- Uses **desired** (smooth, noise-free) trajectories in the regressor `Yd`, avoiding acceleration-measurement noise
+- Estimates **10 grouped dynamic parameters** `φ = [k₁, …, k₁₀]ᵀ` online, starting from `φ̂(0) = 0`
+- All estimates settle within about **0.75 s** (±5 % criterion)
 - Lyapunov-stable: guarantees bounded tracking error under bounded disturbances
-- Linearity-in-parameters: `M(θ)θ̈ + C(θ,θ̇)θ̇ + G(θ) = Yd(θd,θ̇d,θ̈d)·φ`
+- Linearity in parameters: `M(θ)θ̈ + C(θ,θ̇)θ̇ + G(θ) = Y(·)·φ`
 
 ---
 
@@ -163,7 +180,9 @@ Sliding surface defined on the auxiliary tracking error `r`. Robust against boun
 | Link lengths (L₁, L₂) | 0.135 m each |
 | Base offsets (L₃, L₄) | 0.025 m, 0.170 m |
 
-### Identified Dynamic Parameters
+### Nominal Plant Parameters (Table 3)
+
+These are the nominal values used in the simulation plant. DCAL treats them as **unknown** and estimates them online from zero initial conditions.
 
 | Parameter | Value | Unit |
 |---|---|---|
@@ -180,33 +199,33 @@ Sliding surface defined on the auxiliary tracking error `r`. Robust against boun
 
 ---
 
-## 📊 Results
+## 📊 Results (2 Hz Harmonic Disturbance)
 
-### Overall Performance (2 Hz Harmonic Disturbance)
+### Tracking Error — Table 4
 
-| Controller | Total RMSE (rad) | ITAE (rad·s²) | RMS Torque (Nm) | Peak Torque (Nm) |
-|---|---|---|---|---|
-| PID | 0.0076 | 9.035 | 0.0721 | — |
-| SMC | 0.0058 | 6.017 | 0.0698 | 0.1193 |
-| **DCAL** ⭐ | **0.0044** | **5.007** | **0.0609** | **0.1175** |
+| Controller | Joint 1 RMSE | Joint 2 RMSE | Joint 3 RMSE | **Total RMSE (rad)** | **Total ITAE (rad·s²)** |
+|---|---|---|---|---|---|
+| PID | 0.0053 | 0.0096 | 0.0072 | 0.0076 | 9.035 |
+| SMC | 0.0050 | 0.0065 | 0.0060 | 0.0058 | 6.017 |
+| **DCAL** ⭐ | **0.0044** | **0.0034** | **0.0051** | **0.0044** | **5.007** |
 
-### Joint-Level Breakdown (DCAL)
+### Control Effort — Table 5 (Nm)
 
-| Joint | Description | RMSE (rad) | RMS Torque (Nm) |
-|---|---|---|---|
-| Joint 1 | High inertia, horizontal rotation | 0.0044 | 0.0629 |
-| Joint 2 | Gravity-dominant, elevation | 0.0034 | 0.0660 |
-| Joint 3 | Sensitive to high-frequency disturbance | 0.0051 | — |
+| Controller | RMS J1 | RMS J2 | RMS J3 | **RMS Total** | **Peak** |
+|---|---|---|---|---|---|
+| PID | 0.0545 | 0.0779 | 0.0675 | 0.0666 | 0.1199 |
+| SMC | 0.0768 | 0.0923 | 0.0648 | 0.0780 | 0.1193 |
+| **DCAL** ⭐ | 0.0629 | 0.0660 | 0.0538 | **0.0609** | **0.1175** |
 
-> **Note:** Maximum DCAL torque at Joint 2 (0.1175 Nm) remains within the safe device limit of 0.12 Nm, confirming efficient actuator utilization without compromising safety.
+> The peak DCAL torque (0.1175 Nm, Joint 2) stays below the 0.12 Nm device limit, so the accuracy gain comes without exceeding safe actuator effort.
 
-### Performance Improvement over PID (DCAL)
+### Relative Improvement of DCAL (computed from Tables 4–5)
 
-| Metric | Improvement |
-|---|---|
-| RMSE reduction | **42.1%** (0.0076 → 0.0044 rad) |
-| ITAE reduction | **44.6%** (9.035 → 5.007 rad·s²) |
-| Torque reduction | **15.5%** (0.0721 → 0.0609 Nm) |
+| Metric | vs. PID | vs. SMC |
+|---|---|---|
+| Total RMSE | **−42.1 %** | **−24.1 %** |
+| Total ITAE | **−44.6 %** | **−16.8 %** |
+| Total RMS torque | **−8.6 %** | **−21.9 %** |
 
 ---
 
@@ -214,27 +233,24 @@ Sliding surface defined on the auxiliary tracking error `r`. Robust against boun
 
 ```
 .
-├── Touch_Haptic_Adaptive_DCAL_Disturbance_RT.slx   # DCAL Simulink model ⭐
-├── Touch_Haptic_Adaptive_IARC_RT.slx               # IARC Simulink model
-├── Touch_Haptic_Adaptive_Robust_Control.slx         # Robust control model
-├── Touch_Haptic_PDC_Disturbance_RT.slx             # PDC Simulink model
-├── Touch_Haptic_PIDC_Disturbance_RT.slx            # PID-C Simulink model
-├── Touch_Haptic_RC_Disturbance_RT.slx              # RC Simulink model
-├── DCAL_Results.csv                                 # DCAL tracking data
-├── DCAL_Torque_Results.csv                          # DCAL torque data
-├── PID_Results.csv                                  # PID tracking data
-├── PID_Torque_Results.csv                           # PID torque data
-├── RC_Results.csv                                   # RC tracking data
-├── RC_Torque_Results.csv                            # RC torque data
-├── ARC_Results.csv                                  # ARC comparison data
-├── IRAC_Results.csv                                 # IRAC comparison data
-├── PDC_Results.csv                                  # PDC comparison data
-├── rms_error.m                                      # MATLAB metrics script
-├── rms_torque.m                                     # MATLAB torque analysis
-├── docs/
-│   └── architecture.png                             # System architecture diagram
-└── README.md
+├── Touch_Haptic_Adaptive_DCAL_Disturbance_RT.slx   # DCAL Simulink model ⭐ (paper)
+├── Touch_Haptic_PIDC_Disturbance_RT.slx            # PID Simulink model (paper)
+├── Touch_Haptic_RC_Disturbance_RT.slx              # SMC / robust control model (paper)
+├── Touch_Haptic_Adaptive_IARC_RT.slx               # Extra: IARC model (not in paper)
+├── Touch_Haptic_Adaptive_Robust_Control.slx        # Extra: adaptive robust model (not in paper)
+├── Touch_Haptic_PDC_Disturbance_RT.slx             # Extra: PD model (not in paper)
+├── DCAL_Results.csv, DCAL_Torque_Results.csv       # DCAL RMS error / torque summaries
+├── PID_Results.csv,  PID_Torque_Results.csv        # PID  RMS error / torque summaries
+├── RC_Results.csv,   RC_Torque_Results.csv         # SMC  RMS error / torque summaries
+├── ARC_Results.csv, IRAC_Results.csv, PDC_Results.csv   # Extra controllers (not in paper)
+├── rms_error.m                                     # RMS tracking-error analysis + export
+├── rms_torque.m                                    # RMS / peak torque analysis + export
+├── docs/architecture.png                           # System architecture diagram
+├── CITATION.cff                                    # Citation metadata (GitHub "Cite this repository")
+└── LICENSE                                         # Apache 2.0 (code)
 ```
+
+The `*_Results.csv` files are **summary tables** (per-joint and total RMS values), produced by `rms_error.m` / `rms_torque.m`. The paper's Tables 4 and 5 are the reference values.
 
 ---
 
@@ -242,78 +258,75 @@ Sliding surface defined on the auxiliary tracking error `r`. Robust against boun
 
 ### Prerequisites
 
-- **MATLAB R2021b** or later
-- **Simulink** + Real-Time toolbox
-- **Touch (PHANToM Omni) Haptic Device** with OpenHaptics SDK 3.4+
+- **MATLAB R2021b** or later with **Simulink**
+- For hardware runs: **Touch (PHANToM Omni) haptic device** with OpenHaptics SDK 3.4+ and a real-time Simulink setup
 
-### Running the Simulation
+### Running a Model
 
 ```matlab
-% 1. Open the DCAL model (recommended)
+% Open and run the DCAL model (repeat with the PID and RC models for the comparison)
 open('Touch_Haptic_Adaptive_DCAL_Disturbance_RT.slx')
-
-% 2. Set simulation duration (seconds)
-%    Default: 30s to capture steady-state adaptive behavior
-
-% 3. Run simulation
 sim('Touch_Haptic_Adaptive_DCAL_Disturbance_RT')
-
-% 4. Compute performance metrics
-run('rms_error.m')
-run('rms_torque.m')
 ```
 
-### Reproducing the Comparative Results
+### Computing the Metrics
+
+Both scripts read a logged `.mat` file (time in the first row/column, then the three joint signals). Save the error or torque signal from the model to a `.mat` file, then set the file and controller names at the top of the script:
 
 ```matlab
-% PID baseline
-open('Touch_Haptic_PIDC_Disturbance_RT.slx'); sim(...)
+% in rms_error.m
+filename = 'e_DCAL.mat';  controller_name = 'DCAL';
 
-% SMC
-open('Touch_Haptic_RC_Disturbance_RT.slx'); sim(...)
-
-% DCAL (best performer) ⭐
-open('Touch_Haptic_Adaptive_DCAL_Disturbance_RT.slx'); sim(...)
+% in rms_torque.m
+filename = 'tau_DCAL.mat'; controller_name = 'DCAL';
 ```
 
-All results CSVs are pre-generated and available for direct analysis without running Simulink.
+`rms_error.m` discards the first 1 s and `rms_torque.m` the first 2 s (transient), then each writes a `<controller>_Results.csv` / `<controller>_Torque_Results.csv` and prints a LaTeX table.
 
-### Analyzing the CSV Data
+### Comparing the Saved Results
 
 ```matlab
-% Load DCAL results
-dcal = readtable('DCAL_Results.csv');
-pid  = readtable('PID_Results.csv');
-rc   = readtable('RC_Results.csv');
-
-% Plot joint tracking error comparison
-figure; hold on;
-plot(pid.time, pid.joint1_error, 'r--', 'DisplayName', 'PID')
-plot(rc.time,  rc.joint1_error,  'b-.',  'DisplayName', 'SMC')
-plot(dcal.time, dcal.joint1_error, 'g-', 'LineWidth', 2, 'DisplayName', 'DCAL')
-xlabel('Time (s)'); ylabel('Error (rad)');
-title('Joint 1 Tracking Error — 2 Hz Harmonic Disturbance');
-legend; grid on;
+ctrl = {'PID','RC','DCAL'};  names = {'PID','SMC','DCAL'};
+total = zeros(1,3);
+for i = 1:3
+    T = readtable([ctrl{i} '_Results.csv']);
+    total(i) = T.RMS_Error(strcmp(T.Component,'Total'));
+end
+bar(categorical(names), total); ylabel('Total RMS error (rad)'); grid on
+title('Tracking error under 2 Hz harmonic disturbance')
 ```
 
 ---
 
 ## 📚 Citation
 
-If you use this code or data in your research, please cite:
+If you use this code or data, please cite the paper:
 
 ```bibtex
-@article{janka2025dcal,
-  author    = {Bayisa Ligaba JANKA and Kamil {\c{C}}ET{\.I}N},
-  title     = {Adaptive Parameter Identification and Robust Path Tracking
-               in a 3-DOF Haptic Manipulator: A Comparative Analysis
-               Under Harmonic Perturbations},
-  journal   = {(Accepted for Publication)},
-  year      = {2025},
-  note      = {Department of Electrical and Electronics Engineering,
-               {\.I}zmir Katip {\c{C}}elebi University}
+@article{janka2026dcal,
+  author  = {Janka, Bayisa Ligaba and {\c{C}}etin, Kamil},
+  title   = {Adaptive Parameter Identification and Robust Path Tracking in a
+             3-{DOF} Haptic Manipulator: A Comparative Analysis Under
+             Harmonic Perturbations},
+  journal = {Konya Journal of Engineering Sciences},
+  volume  = {14},
+  number  = {4},
+  pages   = {2638--2660},
+  year    = {2026},
+  doi     = {10.36306/konjes.1893056},
+  url     = {https://dergipark.org.tr/en/pub/konjes/article/1893056}
 }
 ```
+
+**APA:** Janka, B. L., & Çetin, K. (2026). Adaptive parameter identification and robust path tracking in a 3-DOF haptic manipulator: A comparative analysis under harmonic perturbations. *Konya Journal of Engineering Sciences, 14*(4), 2638–2660. https://doi.org/10.36306/konjes.1893056
+
+You can also use the **"Cite this repository"** button on the right side of the GitHub page (from `CITATION.cff`).
+
+---
+
+## 💰 Funding
+
+This work was supported by the İzmir Katip Çelebi University Scientific Research Projects Coordination Unit, project no. **2026-TYL-FEBE-0001**.
 
 ---
 
@@ -327,33 +340,24 @@ If you use this code or data in your research, please cite:
 
 ---
 
-## 🤝 Contributing
-
-This is an active research repository. Contributions and discussions are welcome:
-
-1. Fork the repository
-2. Create a feature branch: `git checkout -b feature/your-contribution`
-3. Open a Pull Request
-
-Questions → [Open an Issue](../../issues)
-
----
-
 ## 👥 Authors
 
 **Bayisa Ligaba JANKA** — Investigation, Data Curation, Writing (Original Draft & Review)  
 *M.Sc. Candidate, Electrical & Electronics Engineering, İzmir Katip Çelebi University*  
-📧 bayisaligaba965@gmail.com · GitHub: [@As0966](https://github.com/As0966)
+📧 bayisaligaba965@gmail.com · GitHub: [@As0966](https://github.com/As0966) · ORCID: [0009-0009-0510-0944](https://orcid.org/0009-0009-0510-0944)
 
 **Kamil ÇETİN** *(Corresponding Author)* — Conceptualization, Supervision, Methodology, Investigation, Writing (Review)  
 *Associate Professor, Department of EEE & AFSUAM, İzmir Katip Çelebi University*  
-📧 kamil.cetin@ikcu.edu.tr
+📧 kamil.cetin@ikcu.edu.tr · ORCID: [0000-0003-1029-5626](https://orcid.org/0000-0003-1029-5626)
+
+Questions or issues → [open an issue](../../issues).
 
 ---
 
 ## 📄 License
 
-MIT License — see [LICENSE](LICENSE).
+The **code, models and data** in this repository are released under the **Apache License 2.0** — see [LICENSE](LICENSE).  
+The **published article** is © the authors / Konya Journal of Engineering Sciences and is distributed by the journal under its own terms; please obtain it from the [journal page](https://dergipark.org.tr/en/pub/konjes/article/1893056).
 
 ---
 
@@ -361,8 +365,6 @@ MIT License — see [LICENSE](LICENSE).
 
 **Adaptive Control · Haptic Robotics · İzmir Katip Çelebi University**
 
-*Accepted for Publication — 2025*
-
-[⭐ Star this repo](../../stargazers) · [🐛 Report an issue](../../issues)
+*Published in Konya Journal of Engineering Sciences, 2026 · [doi:10.36306/konjes.1893056](https://doi.org/10.36306/konjes.1893056)*
 
 </div>
